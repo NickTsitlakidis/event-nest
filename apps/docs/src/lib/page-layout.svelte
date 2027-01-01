@@ -17,12 +17,19 @@
     const isHome = $derived(page.route.id === "/");
     const showFeedback = $derived(!isHome && fm.layout !== false);
     const socialTitle = $derived(typeof fm.title === "string" ? fm.title : "Event Nest documentation");
+    const socialDescription = $derived(
+        typeof fm.description === "string" && fm.description.trim()
+            ? fm.description
+            : "Event sourcing primitives and persistence adapters for NestJS applications."
+    );
     const seoTitle = $derived(typeof fm.seoTitle === "string" ? fm.seoTitle : undefined);
 </script>
 
 <svelte:head>
     <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
 </svelte:head>
 
 {#snippet articleContent()}
