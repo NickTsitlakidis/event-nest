@@ -41,7 +41,7 @@ We use [Jest](https://github.com/facebook/jest) to write tests. All changes must
 - **Integration tests**: For database operations
 - **Coverage**: PRs should not decrease overall coverage
 
-The PostgreSQL and MSSQL libraries use Testcontainers to run integration tests against real database instances. Docker must be running. MSSQL tests explicitly accept the Microsoft SQL Server container EULA in test setup.
+The MongoDB, PostgreSQL and MSSQL libraries use Testcontainers to run integration tests against real database instances. Docker must be running. MSSQL tests explicitly accept the Microsoft SQL Server container EULA in test setup.
 
 ### NestJS versions
 

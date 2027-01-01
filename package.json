@@ -30,7 +30,7 @@
         "@nx/nest": "catalog:",
         "@nx/node": "catalog:",
         "@nx/workspace": "catalog:",
-        "@shelf/jest-mongodb": "catalog:",
+        "@testcontainers/mongodb": "catalog:",
         "@testcontainers/mssqlserver": "catalog:",
         "@testcontainers/postgresql": "catalog:",
         "@types/jest": "catalog:",
