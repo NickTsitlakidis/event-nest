@@ -58,20 +58,11 @@
 <svelte:head>
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
-    <!-- og:title and twitter:title come per-page from page-layout.svelte. -->
     <meta property="og:site_name" content="Event Nest" />
-    <meta
-        property="og:description"
-        content="Event sourcing primitives and persistence adapters for NestJS applications."
-    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${SITE_ORIGIN}${asset("social-card.svg")}`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-        name="twitter:description"
-        content="Event sourcing primitives and persistence adapters for NestJS applications."
-    />
     <meta name="theme-color" content="#2e7de9" />
     <meta name="google-site-verification" content="htIXtLKqxE-n7U1s_xHccKfvrcIvPmmweXrFoZ2iVlA" />
 </svelte:head>

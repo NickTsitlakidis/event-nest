@@ -29,11 +29,36 @@ function findGeneratedRoutes(directory = buildDirectory): string[] {
 
 const routes = findGeneratedRoutes().toSorted((left, right) => left.localeCompare(right));
 
-test("homepage social metadata uses its page title", async ({ page }) => {
+test("homepage explains Event Nest and links to the PostgreSQL tutorial", async ({ page }) => {
     await page.goto(`${basePath}/`);
 
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Event Sourcing for NestJS");
-    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Event Sourcing for NestJS");
+    const heading = "Event sourcing for NestJS";
+    const homeDescription =
+        "Persist domain events and rebuild aggregate state in NestJS. Use PostgreSQL, MongoDB, or SQL Server as your event store.";
+    const openGraphDescription = page.locator('meta[property="og:description"]');
+    const twitterDescription = page.locator('meta[name="twitter:description"]');
+
+    await expect(page.getByRole("heading", { exact: true, level: 1, name: heading })).toBeVisible();
+    await expect(page).toHaveTitle("Event sourcing for NestJS - Event Nest");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", heading);
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", heading);
+    await expect(openGraphDescription).toHaveAttribute("content", homeDescription);
+    await expect(twitterDescription).toHaveAttribute("content", homeDescription);
+
+    await page.getByRole("link", { exact: true, name: "Get started" }).click();
+    await expect(page).toHaveURL(`${basePath}/build-your-first-aggregate/installation/`);
+    await expect(page).toHaveTitle("NestJS Event Sourcing with PostgreSQL: A Tutorial | Event Nest");
+
+    const tutorialDescription =
+        "Build an event-sourced User aggregate with NestJS and PostgreSQL. Set up the event store, persist domain events, and rebuild state by replaying them.";
+    await expect(openGraphDescription).toHaveAttribute("content", tutorialDescription);
+    await expect(twitterDescription).toHaveAttribute("content", tutorialDescription);
+});
+
+test("the PostgreSQL adapter reference has a configuration-specific page title", async ({ page }) => {
+    await page.goto(`${basePath}/storage/postgresql/`);
+
+    await expect(page).toHaveTitle("PostgreSQL Event Store Configuration | Event Nest");
 });
 
 for (const viewport of viewports) {

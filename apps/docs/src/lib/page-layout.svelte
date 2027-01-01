@@ -17,16 +17,19 @@
     const isHome = $derived(page.route.id === "/");
     const showFeedback = $derived(!isHome && fm.layout !== false);
     const socialTitle = $derived(typeof fm.title === "string" ? fm.title : "Event Nest documentation");
-
-    // Theme 8.x renders fm.title both in the head <title> and as the hero heading. The hero should
-    // keep the site title ("Event Nest"), so strip fm.title on the home route and re-emit the SEO
-    // title through SeoTitle below.
-    const layoutFm = $derived(isHome ? { ...fm, title: undefined } : fm);
+    const socialDescription = $derived(
+        typeof fm.description === "string" && fm.description.trim()
+            ? fm.description
+            : "Event sourcing primitives and persistence adapters for NestJS applications."
+    );
+    const seoTitle = $derived(typeof fm.seoTitle === "string" ? fm.seoTitle : undefined);
 </script>
 
 <svelte:head>
     <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
 </svelte:head>
 
 {#snippet articleContent()}
@@ -36,8 +39,8 @@
     {/if}
 {/snippet}
 
-<DefaultPageLayout fm={layoutFm} {heroImage} {titleAction} children={articleContent} />
+<DefaultPageLayout {fm} {heroImage} {titleAction} children={articleContent} />
 
-{#if isHome && typeof fm.title === "string"}
-    <SeoTitle title={`${fm.title} - Event Nest`} />
+{#if seoTitle}
+    <SeoTitle title={seoTitle} />
 {/if}
