@@ -5,7 +5,7 @@ description: Persist domain events and rebuild aggregate state in NestJS. Use Po
 home: true
 heroImage: /hero.svg
 actions:
-  - label: Build an event-sourced NestJS app with PostgreSQL
+  - label: Get started
     type: primary
     to: /build-your-first-aggregate/installation/
   - label: GitHub

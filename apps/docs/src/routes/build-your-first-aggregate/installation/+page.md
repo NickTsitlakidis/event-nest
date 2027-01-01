@@ -12,13 +12,13 @@ description: Build an event-sourced User aggregate with NestJS and PostgreSQL. S
 
 In this tutorial, you'll build a `User` aggregate in NestJS. You'll store user creation and name changes as domain events in PostgreSQL, then replay those events to rebuild the user's current state.
 
-Start here by configuring the PostgreSQL event store. Then [build the aggregate](/build-your-first-aggregate/your-first-aggregate/) and [add a projection](/build-your-first-aggregate/add-a-projection/) to turn committed events into a queryable read model.
+Start here with installation: add the packages and configure the PostgreSQL event store. Then [build the aggregate](/build-your-first-aggregate/your-first-aggregate/) and [add a projection](/build-your-first-aggregate/add-a-projection/) to turn committed events into a queryable read model.
 
 ## Prerequisites
 
 You need Node.js 22 or newer, a NestJS 10, 11, or 12 application, and a PostgreSQL database your application can reach.
 
-## Install the packages
+## Installation
 
 Install the core library, the PostgreSQL adapter, and the adapter's `pg` peer dependency:
 

@@ -45,7 +45,7 @@ test("homepage explains Event Nest and links to the PostgreSQL tutorial", async 
     await expect(openGraphDescription).toHaveAttribute("content", homeDescription);
     await expect(twitterDescription).toHaveAttribute("content", homeDescription);
 
-    await page.getByRole("link", { exact: true, name: "Build an event-sourced NestJS app with PostgreSQL" }).click();
+    await page.getByRole("link", { exact: true, name: "Get started" }).click();
     await expect(page).toHaveURL(`${basePath}/build-your-first-aggregate/installation/`);
     await expect(page).toHaveTitle("NestJS Event Sourcing with PostgreSQL: A Tutorial | Event Nest");
 
