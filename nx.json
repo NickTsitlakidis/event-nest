@@ -14,8 +14,7 @@
             "inputs": [
                 "default",
                 "^production",
-                "{workspaceRoot}/jest.preset.js",
-                "{workspaceRoot}/jest-mongodb-config.js"
+                "{workspaceRoot}/jest.preset.js"
             ],
             "options": {
                 "env": {

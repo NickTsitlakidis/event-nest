@@ -18,6 +18,7 @@ import {
     StoredSnapshot
 } from "@event-nest/core";
 import { createMock } from "@golevelup/ts-jest";
+import { MongoDBContainer, StartedMongoDBContainer } from "@testcontainers/mongodb";
 import { ClientSession, Collection, MongoClient, ObjectId } from "mongodb";
 
 import { MongoEventStore } from "./mongo-event-store";
@@ -112,9 +113,18 @@ describe("MongoEventStore", () => {
     let aggregatesCollection: Collection<any>;
     let mongoClient: MongoClient;
     const snapshotStore = createMock<MongoSnapshotStore>();
+    let container: StartedMongoDBContainer;
+
+    beforeAll(async () => {
+        container = await new MongoDBContainer("mongo:7.0.50").start();
+    }, 120_000);
+
+    afterAll(async () => {
+        await container.stop();
+    });
 
     beforeEach(async () => {
-        mongoClient = new MongoClient(process.env["MONGO_URL"] as string);
+        mongoClient = new MongoClient(container.getConnectionString(), { directConnection: true });
         eventsCollection = mongoClient.db().collection("events");
         await eventsCollection.deleteMany({});
         aggregatesCollection = mongoClient.db().collection("aggregates");

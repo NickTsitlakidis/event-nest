@@ -27,7 +27,7 @@ catalog:
   "@sveltejs/vite-plugin-svelte": "7.4.0"
   "@sveltepress/theme-default": "8.12.3"
   "@sveltepress/vite": "1.10.0"
-  "@shelf/jest-mongodb": "6.0.2"
+  "@testcontainers/mongodb": "12.2.4"
   "@testcontainers/mssqlserver": "12.2.4"
   "@testcontainers/postgresql": "12.2.4"
   "@types/jest": "30.0.0"
@@ -83,7 +83,6 @@ allowBuilds:
   "@parcel/watcher": false
   "@swc/core": false
   "cpu-features": true
-  "mongodb-memory-server": true
   "nx": true
   "protobufjs": true
   "sharp": true

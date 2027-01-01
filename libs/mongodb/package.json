@@ -47,6 +47,7 @@
         "@nestjs/common": "catalog:",
         "@nestjs/core": "catalog:",
         "@nestjs/testing": "catalog:",
+        "@testcontainers/mongodb": "catalog:",
         "mongodb": "catalog:",
         "reflect-metadata": "catalog:",
         "rxjs": "catalog:"

@@ -1,5 +1,6 @@
 import { SnapshotStrategy, StoredSnapshot } from "@event-nest/core";
 import { createMock } from "@golevelup/ts-jest";
+import { MongoDBContainer, StartedMongoDBContainer } from "@testcontainers/mongodb";
 import { Collection, MongoClient, ObjectId } from "mongodb";
 
 import { MongoSnapshotStore } from "./mongo-snapshot-store";
@@ -10,8 +11,18 @@ describe("MongoSnapshotStore", () => {
     let snapshotsCollection: Collection<SnapshotDocument>;
     let mongoClient: MongoClient;
     let snapshotStrategy: SnapshotStrategy;
+    let container: StartedMongoDBContainer;
+
+    beforeAll(async () => {
+        container = await new MongoDBContainer("mongo:7.0.50").start();
+    }, 120_000);
+
+    afterAll(async () => {
+        await container.stop();
+    });
+
     beforeEach(async () => {
-        mongoClient = new MongoClient(process.env["MONGO_URL"] as string);
+        mongoClient = new MongoClient(container.getConnectionString(), { directConnection: true });
         snapshotsCollection = mongoClient.db().collection("snapshots");
         await snapshotsCollection.deleteMany({});
         snapshotStrategy = createMock<SnapshotStrategy>();

@@ -1,15 +1,8 @@
 /* eslint-disable unicorn/prefer-module */
-const path = require("node:path");
-
 const nxPreset = require("@nx/jest/preset").default;
 
-process.env.MONGO_MEMORY_SERVER_FILE = path.resolve(__dirname, "jest-mongodb-config.js");
-
-const mongoPreset = require("@shelf/jest-mongodb/jest-preset");
-const merged = Object.assign(nxPreset, mongoPreset);
-
 module.exports = {
-    ...merged,
+    ...nxPreset,
     passWithNoTests: true,
     // Inferred Nx jest targets run with the project directory as cwd, so the lcov
     // reporter would write source paths relative to the lib. Coveralls resolves them
